@@ -1,59 +1,176 @@
-import { EDUCATION, SITE } from "@/data/site";
-import { BackgroundScene } from "@/components/three/BackgroundScene";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { SectionTracker } from "@/components/ui/SectionTracker";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { Preloader } from "@/components/ui/Preloader";
-import { Scrim } from "@/components/ui/Scrim";
-import { ThemeSync } from "@/components/ui/ThemeToggle";
-import { Navbar } from "@/components/sections/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { Snapshot } from "@/components/sections/Snapshot";
-import { About } from "@/components/sections/About";
-import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-import { Stack } from "@/components/sections/Stack";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
+import Image from "next/image";
+import { ABOUT, EDUCATION, EARLIER_WORK, EXPERIENCE, HERO, PROJECTS, SITE, STACK } from "@/data/site";
+import { GALLERY, PORTRAIT } from "@/data/photos";
+import { Photo } from "@/components/Photo";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.fullName,
-  jobTitle: SITE.role,
-  worksFor: { "@type": "Organization", name: SITE.company },
-  alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
-  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-  email: SITE.email,
-  url: SITE.url,
-  sameAs: [SITE.socials.github, SITE.socials.linkedin],
-};
+const wrap = "mx-auto w-full max-w-6xl px-6 md:px-10";
+const h2 = "font-display text-4xl font-semibold tracking-tight md:text-6xl";
+const btn = "inline-flex items-center justify-center border border-ink px-6 py-3 text-sm font-medium transition-colors";
 
 export default function Page() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Preloader />
-      <ThemeSync />
-      <ScrollProgress />
-      <SmoothScroll />
-      <SectionTracker />
-      <BackgroundScene />
-      <Scrim />
-      <Navbar />
-      <main id="main" className="relative z-10">
-        <Hero />
-        <Snapshot />
-        <About />
-        <Experience />
-        <Projects />
-        <Stack />
-        <Contact />
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+        <nav className={`${wrap} flex h-16 items-center justify-between`} aria-label="Primary">
+          <a href="#top" className="font-display text-lg font-semibold">CE.</a>
+          <ul className="hidden gap-8 text-sm md:flex">
+            {["about", "work", "experience", "stack", "contact"].map((s) => (
+              <li key={s}><a href={`#${s}`} className="capitalize hover:underline underline-offset-8">{s}</a></li>
+            ))}
+          </ul>
+          <a href={SITE.cv} className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink py-2`}>Download CV</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        {/* HERO */}
+        <section id="top" className={`${wrap} grid gap-12 pb-20 pt-14 md:grid-cols-[1.25fr_1fr] md:items-end md:pt-24`}>
+          <div>
+            {SITE.openToWork && (
+              <p className="mb-8 inline-flex items-center gap-2 border border-ink px-3 py-1 text-sm">
+                <span className="size-2 rounded-full bg-ink" aria-hidden />{SITE.statusText}
+              </p>
+            )}
+            <h1 className="font-display text-6xl font-semibold leading-[.92] tracking-tight sm:text-7xl lg:text-[7.5rem]">
+              Chukwuemeka<br />Ekine
+            </h1>
+            <p className="mt-8 max-w-xl text-xl leading-snug md:text-2xl">
+              {SITE.role} at {SITE.company}, {HERO.line}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href="#work" className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink`}>See my work</a>
+              <a href={`mailto:${SITE.email}`} className={`${btn} hover:bg-ink hover:text-paper`}>Email me</a>
+            </div>
+          </div>
+          <Photo {...PORTRAIT} priority className="aspect-[4/5] w-full" />
+        </section>
+
+        {/* FACT BAR */}
+        <section aria-label="At a glance" className="border-y border-ink">
+          <dl className={`${wrap} grid grid-cols-2 gap-px md:grid-cols-4`}>
+            {[
+              ["5+", "years building"], ["5", "engineering teams"],
+              ["3", "platforms: web, mobile, desktop"], ["WAT", "Lagos, Nigeria (UTC+1)"],
+            ].map(([v, l]) => (
+              <div key={l} className="py-6 md:py-8"><dt className="font-display text-4xl font-semibold">{v}</dt><dd className="text-sm text-mute">{l}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        {/* ABOUT + PHOTOS */}
+        <section id="about" className={`${wrap} py-24 md:py-32`}>
+          <h2 className={h2}>Full-stack range,<br />backend depth.</h2>
+          <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1.2fr]">
+            <p className="text-sm text-mute">{EDUCATION.program}, {EDUCATION.short} ({EDUCATION.status.toLowerCase()})</p>
+            <div className="max-w-prose space-y-5 text-lg leading-relaxed">
+              {ABOUT.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+            </div>
+          </div>
+          <div className="mt-16 grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4" aria-label="Photos">
+            {GALLERY.map((g) => (
+              <figure key={g.file} className={`group relative ${g.span}`}>
+                <Photo file={g.file} alt={g.alt} className="size-full" />
+                <figcaption className="absolute bottom-0 left-0 bg-paper px-3 py-1 text-xs font-medium">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* WORK */}
+        <section id="work" className="border-t border-ink bg-wash py-24 md:py-32">
+          <div className={wrap}>
+            <h2 className={h2}>Selected work</h2>
+            <div className="mt-16 space-y-24">
+              {PROJECTS.map((p, i) => (
+                <article key={p.id} className="group grid items-center gap-10 md:grid-cols-2">
+                  <div className={i % 2 ? "md:order-2" : ""}>
+                    {p.shot ? (
+                      <div className="border border-ink bg-paper p-2">
+                        <Image src={p.shot.src} alt={p.shot.alt} width={p.shot.width} height={p.shot.height}
+                          sizes="(min-width:768px) 50vw, 100vw"
+                          className={`shot mx-auto h-auto ${p.shot.kind === "phone" ? "max-h-[520px] w-auto" : "w-full"}`} />
+                      </div>
+                    ) : (
+                      <div className="grid aspect-[16/10] place-items-center border border-ink bg-paper font-display text-2xl">Desktop app</div>
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-sm text-mute">{p.kicker}</p>
+                    <h3 className="mt-2 font-display text-3xl font-semibold md:text-4xl">{p.title}</h3>
+                    <p className="mt-4 leading-relaxed">{p.summary}</p>
+                    <ul className="mt-5 space-y-2 border-t border-ink pt-5 text-sm">
+                      {p.highlights.map((h) => <li key={h}>{h}</li>)}
+                    </ul>
+                    <p className="mt-5 text-sm text-mute">{p.stack.join(", ")}</p>
+                    {p.href && <a href={p.href} target="_blank" rel="noreferrer" className={`${btn} mt-6 hover:bg-ink hover:text-paper`}>Visit live site</a>}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <h3 className="mt-24 font-display text-2xl font-semibold">Earlier work</h3>
+            <ul className="mt-4 border-t border-ink">
+              {EARLIER_WORK.map((w) => (
+                <li key={w.title} className="border-b border-line">
+                  <a href={w.href} target="_blank" rel="noreferrer" className="grid gap-1 py-4 hover:bg-paper md:grid-cols-[2fr_1.5fr_3fr_auto] md:gap-4">
+                    <span className="font-medium">{w.title}</span><span className="text-mute">{w.role}</span>
+                    <span className="text-mute">{w.stack}</span><span>{w.year}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* EXPERIENCE */}
+        <section id="experience" className={`${wrap} py-24 md:py-32`}>
+          <h2 className={h2}>Experience</h2>
+          <div className="mt-12 border-t border-ink">
+            {EXPERIENCE.map((j, i) => (
+              <details key={j.role + j.company} open={i === 0} className="border-b border-line py-6">
+                <summary className="grid items-start gap-2 md:grid-cols-[1fr_2fr_auto] md:gap-8">
+                  <span className="text-sm text-mute">{j.period}</span>
+                  <span><span className="block font-display text-2xl font-semibold">{j.role}</span><span className="text-mute">{j.company}, {j.location}</span></span>
+                  <span className="plus hidden text-2xl md:block" aria-hidden>+</span>
+                </summary>
+                <div className="mt-5 md:ml-[calc(33.3%+1rem)] md:max-w-2xl">
+                  <p className="leading-relaxed">{j.summary}</p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* STACK */}
+        <section id="stack" className="border-t border-ink">
+          <div className={`${wrap} py-24 md:py-32`}>
+            <h2 className={h2}>Stack</h2>
+            <dl className="mt-12 border-t border-ink">
+              {STACK.map((g) => (
+                <div key={g.group} className="grid gap-2 border-b border-line py-5 md:grid-cols-[1fr_3fr] md:gap-8">
+                  <dt className="font-medium">{g.group}</dt>
+                  <dd className="flex flex-wrap gap-2">{g.items.map((it) => <span key={it} className="border border-ink px-3 py-1 text-sm">{it}</span>)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="on-ink bg-ink text-paper">
+          <div className={`${wrap} py-24 md:py-32`}>
+            <h2 className="font-display text-5xl font-semibold leading-[.95] tracking-tight md:text-8xl">Let&apos;s build<br />something great.</h2>
+            <p className="mt-8 max-w-xl text-lg text-paper/80">Hiring for a backend, full-stack or mobile role, or have something worth building? Email is the fastest way to reach me.</p>
+            <a href={`mailto:${SITE.email}`} className="mt-10 inline-block break-all border-b-2 border-paper pb-1 font-display text-2xl md:text-4xl">{SITE.email}</a>
+            <div className="mt-12 flex flex-wrap gap-3 text-sm">
+              <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer" className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">LinkedIn</a>
+              <a href={SITE.socials.github} target="_blank" rel="noreferrer" className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">GitHub</a>
+              <a href={SITE.cv} className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">Download CV</a>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
+      <footer className="bg-ink text-paper/60"><p className={`${wrap} border-t border-paper/20 py-6 text-sm`}>© {new Date().getFullYear()} {SITE.fullName}. {SITE.location}.</p></footer>
     </>
   );
 }
