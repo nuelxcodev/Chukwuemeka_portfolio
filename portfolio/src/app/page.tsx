@@ -122,16 +122,23 @@ export default function Page() {
               })}
             </div>
             <h3 className="mt-24 font-display text-2xl font-semibold">Earlier work</h3>
-            <ul className="mt-4 border-t border-ink">
+            <div className="mt-4 border-t border-ink">
               {EARLIER_WORK.map((w) => (
-                <li key={w.title} className="border-b border-line">
-                  <a href={w.href} target="_blank" rel="noreferrer" className="grid gap-1 py-4 hover:bg-paper md:grid-cols-[2fr_1.5fr_3fr_auto] md:gap-4">
-                    <span className="font-medium">{w.title}</span><span className="text-mute">{w.role}</span>
-                    <span className="text-mute">{w.stack}</span><span>{w.year}</span>
-                  </a>
-                </li>
+                <details key={w.title} className="border-b border-line">
+                  <summary className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-4 hover:bg-paper md:grid-cols-[2fr_1.5fr_auto_auto] md:gap-4">
+                    <span className="font-medium">{w.title}</span>
+                    <span className="plus text-2xl md:order-last" aria-hidden>+</span>
+                    <span className="text-sm text-mute md:text-base">{w.role}</span>
+                    <span className="text-sm md:text-base">{w.year}</span>
+                  </summary>
+                  <div className="max-w-2xl pb-6 pt-1">
+                    {"summary" in w && <p className="leading-relaxed">{w.summary}</p>}
+                    <p className="mt-3 text-sm text-mute">{w.stack}</p>
+                    <a href={w.href} target="_blank" rel="noreferrer" className={`${btn} mt-5 hover:bg-ink hover:text-paper`}>Visit live site</a>
+                  </div>
+                </details>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 

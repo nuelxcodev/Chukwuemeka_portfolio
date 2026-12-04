@@ -13,3 +13,9 @@ Photos render in greyscale to keep the palette strictly black and white.
 
 ## Edit content
 All copy lives in `src/data/site.ts` (unchanged from v2). Replace `public/Chukwuemeka_Ekine_CV.pdf` to update the CV.
+
+## CV and your domain
+The CV lives in `private/cv.pdf` and is served at `/Chukwuemeka_Ekine_CV.pdf` by `src/app/api/cv/route.ts`,
+which rewrites the "portfolio" link inside the PDF to this site's address on every download.
+When you attach a custom domain in Vercel nothing needs editing. To force a specific address, set the
+`NEXT_PUBLIC_SITE_URL` environment variable (for example `https://yourname.com`). To update the CV, replace `private/cv.pdf`.

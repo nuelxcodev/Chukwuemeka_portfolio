@@ -15,7 +15,7 @@ export const SITE = {
   email: "chukwuemekacodev@gmail.com",
   phones: ["+234 812 757 5050", "+234 903 912 4772"],
   cv: "/Chukwuemeka_Ekine_CV.pdf",
-  url: "https://chukwuemeka-ekine-xc53.vercel.app",
+  url: "https://portfolio-roan-two-57.vercel.app",
   /** ⚠ EDIT: set to false (or change the text) to update the status chip everywhere */
   openToWork: true,
   statusText: "Open to new opportunities",
@@ -401,6 +401,7 @@ export const EARLIER_WORK = [
     role: "Frontend Engineer",
     year: "2023",
     stack: "Next.js · Redux Toolkit · Google Maps",
+    summary: "A logistics web app. I built the frontend in Next.js with Redux Toolkit for state and Google Maps for location views.", // ⚠ EDIT: refine this description
     href: "https://airmetriz.vercel.app",
   },
   {
@@ -408,6 +409,7 @@ export const EARLIER_WORK = [
     role: "Frontend Architect",
     year: "2022",
     stack: "React · Context API · Stripe",
+    summary: "An e-commerce store. I architected the React frontend, using Context API for state and Stripe for payments.", // ⚠ EDIT: refine this description
     href: "https://nuelmart.netlify.app",
   },
 ];
