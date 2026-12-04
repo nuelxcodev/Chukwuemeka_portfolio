@@ -22,7 +22,7 @@ export function ProjectViewer({ title, shots }: { title: string; shots: Shots })
       role="group" aria-label={`${title} screenshots`}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); }}
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         {modes.length > 1 ? (
           <div className="inline-flex border border-ink" role="group" aria-label="Screen size">
             {modes.map((m) => (
@@ -42,23 +42,29 @@ export function ProjectViewer({ title, shots }: { title: string; shots: Shots })
         )}
       </div>
 
-      <div className="flex aspect-[16/11] flex-col border border-ink bg-paper">
-        {mode === "desktop" && (
+      {mode === "desktop" ? (
+        <div className="flex aspect-[16/11] flex-col border border-ink bg-paper">
           <div className="flex h-8 shrink-0 items-center gap-2 border-b border-ink px-3" aria-hidden>
             <span className="size-2 rounded-full border border-ink" /><span className="size-2 rounded-full border border-ink" />
             <span className="ml-3 truncate text-xs text-mute">{shots.host}</span>
           </div>
-        )}
-        <div className={`relative min-h-0 flex-1 ${mode === "mobile" ? "bg-wash p-4" : ""}`}>
-          <div className="relative size-full">
-            <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="(min-width:768px) 50vw, 100vw"
-              className={mode === "mobile" ? "rounded-[1.25rem] border-2 border-ink object-contain" : "object-cover object-top"} />
+          <div className="relative min-h-0 flex-1">
+            <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex justify-center py-2">
+          <div className="relative w-[13.5rem] rounded-[2.6rem] bg-ink p-[9px]">
+            <span className="absolute left-1/2 top-[15px] z-10 h-[18px] w-16 -translate-x-1/2 rounded-full bg-ink" aria-hidden />
+            <div className="relative overflow-hidden rounded-[2rem] bg-paper" style={{ aspectRatio: `${cur.width} / ${cur.height}` }}>
+              <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="220px" className="object-cover object-top" />
+            </div>
+          </div>
+        </div>
+      )}
 
       {list.length > 1 && (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {list.map((s, n) => (
             <button key={s.src} type="button" onClick={() => setI(n)} aria-label={`Show image ${n + 1}`} aria-current={n === i}
               className={`relative h-14 w-20 overflow-hidden border ${n === i ? "border-2 border-ink" : "border-line opacity-60 hover:opacity-100"}`}>

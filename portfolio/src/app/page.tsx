@@ -24,14 +24,14 @@ export default function Page() {
 
       <main id="main">
         {/* HERO */}
-        <section id="top" className={`${wrap} grid gap-12 pb-20 pt-14 md:grid-cols-[1.25fr_1fr] md:items-end md:pt-24`}>
+        <section id="top" className={`${wrap} grid gap-12 pb-20 pt-14 [&>*]:min-w-0 md:grid-cols-[1.25fr_1fr] md:items-end md:pt-24`}>
           <div>
             {SITE.openToWork && (
               <p className="mb-8 inline-flex items-center gap-2 border border-ink px-3 py-1 text-sm">
                 <span className="size-2 rounded-full bg-ink" aria-hidden />{SITE.statusText}
               </p>
             )}
-            <h1 className="font-display text-6xl font-semibold leading-[.92] tracking-tight sm:text-7xl lg:text-[7.5rem]">
+            <h1 className="font-display text-[clamp(2.4rem,11.5vw,4rem)] font-semibold leading-[.95] tracking-tight sm:text-7xl lg:text-[7.5rem]">
               Chukwuemeka<br />Ekine
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-snug md:text-2xl">
@@ -81,14 +81,10 @@ export default function Page() {
           <div className={wrap}>
             <h2 className={h2}>Selected work</h2>
             <div className="mt-16 space-y-24">
-              {PROJECTS.map((p, i) => (
-                <article key={p.id} className="group grid items-center gap-10 md:grid-cols-2">
+              {PROJECTS.filter((p) => p.shots).map((p, i) => (
+                <article key={p.id} className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2">
                   <div className={i % 2 ? "md:order-2" : ""}>
-                    {p.shots ? <ProjectViewer title={p.title} shots={p.shots} /> : (
-                      <div className="grid aspect-[16/11] place-items-center border border-ink bg-paper p-6 text-center">
-                        <p className="font-display text-2xl">Desktop app<span className="mt-2 block font-sans text-sm text-mute">Screenshots coming soon</span></p>
-                      </div>
-                    )}
+                    {p.shots && <ProjectViewer title={p.title} shots={p.shots} />}
                   </div>
                   <div>
                     <p className="text-sm text-mute">{p.kicker}</p>
@@ -103,6 +99,23 @@ export default function Page() {
                 </article>
               ))}
             </div>
+            {PROJECTS.some((p) => !p.shots) && (
+              <div className="mt-16 border-t border-ink">
+                {PROJECTS.filter((p) => !p.shots).map((p) => (
+                  <details key={p.id} className="border-b border-line py-5">
+                    <summary className="flex items-center justify-between gap-4">
+                      <span><span className="block font-display text-2xl font-semibold">{p.title}</span><span className="text-sm text-mute">{p.kicker}</span></span>
+                      <span className="plus text-2xl" aria-hidden>+</span>
+                    </summary>
+                    <div className="mt-5 max-w-2xl">
+                      <p className="leading-relaxed">{p.summary}</p>
+                      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                      <p className="mt-4 text-sm text-mute">{p.stack.join(", ")}</p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            )}
             <h3 className="mt-24 font-display text-2xl font-semibold">Earlier work</h3>
             <ul className="mt-4 border-t border-ink">
               {EARLIER_WORK.map((w) => (
@@ -155,7 +168,7 @@ export default function Page() {
         {/* CONTACT */}
         <section id="contact" className="on-ink bg-ink text-paper">
           <div className={`${wrap} py-24 md:py-32`}>
-            <h2 className="font-display text-5xl font-semibold leading-[.95] tracking-tight md:text-8xl">Let&apos;s build<br />something great.</h2>
+            <h2 className="font-display text-[clamp(2.4rem,11vw,3.5rem)] font-semibold leading-[.95] tracking-tight sm:text-6xl md:text-8xl">Let&apos;s build<br />something great.</h2>
             <p className="mt-8 max-w-xl text-lg text-paper/80">Hiring for a backend, full-stack or mobile role, or have something worth building? Email is the fastest way to reach me.</p>
             <a href={`mailto:${SITE.email}`} className="mt-10 inline-block break-all border-b-2 border-paper pb-1 font-display text-2xl md:text-4xl">{SITE.email}</a>
             <div className="mt-12 flex flex-wrap gap-3 text-sm">
