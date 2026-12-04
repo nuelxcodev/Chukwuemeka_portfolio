@@ -1,63 +1,213 @@
-import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFString } from "pdf-lib";
+import {
+  PDFArray,
+  PDFDict,
+  PDFDocument,
+  PDFHexString,
+  PDFName,
+  PDFString,
+} from "pdf-lib";
 
 /** Filename the visitor's browser saves the CV as. */
 export const CV_FILENAME = "cv.pdf";
 
-/**
- * Links in the CV that are NOT the portfolio link. Everything else that is an http(s) link
- * is treated as the portfolio link, so this keeps working even if the CV is re-exported
- * from Word with the portfolio on a different domain (custom domain, new vercel.app URL…).
- */
-const OTHER_PROFILES = /(^|\.)(github\.(com|io)|linkedin\.com|x\.com|twitter\.com)$/i;
+export interface ProfileLinks {
+  portfolio: string;
+  github: string;
+}
 
-export function isPortfolioUri(uri: string): boolean {
+export interface SyncResult {
+  bytes: Uint8Array;
+  updated: number;
+  portfolioUpdated: number;
+  githubUpdated: number;
+}
+
+/**
+ * Validates an HTTP/HTTPS URL.
+ */
+function isValidWebUrl(uri: string): boolean {
   try {
-    const u = new URL(uri);
-    if (u.protocol !== "http:" && u.protocol !== "https:") return false; // mailto:, tel: …
-    return !OTHER_PROFILES.test(u.hostname);
+    const url = new URL(uri);
+    return (
+      url.protocol === "http:" ||
+      url.protocol === "https:"
+    );
   } catch {
     return false;
   }
 }
 
-export interface SyncResult {
-  bytes: Uint8Array;
-  /** How many link annotations were rewritten (always ≥ 1 on success). */
-  updated: number;
+/**
+ * Identifies GitHub hyperlinks.
+ */
+export function isGitHubUri(uri: string): boolean {
+  try {
+    const url = new URL(uri);
+
+    return (
+      (url.protocol === "http:" ||
+        url.protocol === "https:") &&
+      /(^|\.)github\.com$/i.test(url.hostname)
+    );
+  } catch {
+    return false;
+  }
 }
 
 /**
- * Loads a PDF and points the portfolio hyperlink annotation's URI action at `origin`.
- * Only the annotation's /URI entry is touched: the page content, the visible "portfolio"
- * text, the link rectangle and every other annotation are left exactly as they were.
+ * Identifies portfolio hyperlinks.
  *
- * Works in both the browser and Node (pdf-lib has no platform dependencies).
- * Throws if `origin` is not an http(s) origin or if no portfolio link is found, so
- * callers can fall back to the unmodified file instead of shipping a wrong link.
+ * GitHub, LinkedIn, Twitter and other known
+ * social profiles are excluded.
  */
-export async function syncPortfolioLink(pdf: ArrayBuffer | Uint8Array, origin: string): Promise<SyncResult> {
-  const target = new URL(origin);
-  if (target.protocol !== "http:" && target.protocol !== "https:") throw new Error(`Unsupported origin: ${origin}`);
+export function isPortfolioUri(uri: string): boolean {
+  try {
+    const url = new URL(uri);
 
-  // updateMetadata:false keeps Producer / ModDate untouched
-  const doc = await PDFDocument.load(pdf, { updateMetadata: false });
+    if (
+      url.protocol !== "http:" &&
+      url.protocol !== "https:"
+    ) {
+      return false;
+    }
+
+    const excludedProfiles =
+      /(^|\.)((github\.com|github\.io)|linkedin\.com|x\.com|twitter\.com)$/i;
+
+    return !excludedProfiles.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Synchronizes Portfolio and GitHub hyperlinks
+ * inside an existing CV PDF.
+ *
+ * Only hyperlink URI values are modified.
+ * Visible text, page content and link positions
+ * remain unchanged.
+ */
+export async function syncProfileLinks(
+  pdf: ArrayBuffer | Uint8Array,
+  profiles: ProfileLinks
+): Promise<SyncResult> {
+  // Validate portfolio URL.
+  if (!isValidWebUrl(profiles.portfolio)) {
+    throw new Error(
+      `Invalid portfolio URL: ${profiles.portfolio}`
+    );
+  }
+
+  // Validate GitHub URL.
+  if (!isValidWebUrl(profiles.github)) {
+    throw new Error(
+      `Invalid GitHub URL: ${profiles.github}`
+    );
+  }
+
+  const portfolioUrl = new URL(
+    profiles.portfolio
+  ).origin;
+
+  const githubUrl = new URL(
+    profiles.github
+  ).href;
+
+  // Load existing PDF without updating metadata.
+  const doc = await PDFDocument.load(pdf, {
+    updateMetadata: false,
+  });
+
   let updated = 0;
+  let portfolioUpdated = 0;
+  let githubUpdated = 0;
 
+  // Scan every page.
   for (const page of doc.getPages()) {
-    const annots = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
-    if (!annots) continue;
-    for (const ref of annots.asArray()) {
-      const annot = doc.context.lookupMaybe(ref, PDFDict);
-      if (annot?.lookupMaybe(PDFName.of("Subtype"), PDFName) !== PDFName.of("Link")) continue;
-      const action = annot.lookupMaybe(PDFName.of("A"), PDFDict);
-      const uri = action?.lookupMaybe(PDFName.of("URI"), PDFString, PDFHexString);
-      if (action && uri && isPortfolioUri(uri.decodeText())) {
-        action.set(PDFName.of("URI"), PDFString.of(target.origin));
+    const annotations = page.node.lookupMaybe(
+      PDFName.of("Annots"),
+      PDFArray
+    );
+
+    if (!annotations) continue;
+
+    // Scan every annotation.
+    for (const ref of annotations.asArray()) {
+      const annotation = doc.context.lookupMaybe(
+        ref,
+        PDFDict
+      );
+
+      // Only process clickable links.
+      if (
+        annotation?.lookupMaybe(
+          PDFName.of("Subtype"),
+          PDFName
+        ) !== PDFName.of("Link")
+      ) {
+        continue;
+      }
+
+      const action = annotation.lookupMaybe(
+        PDFName.of("A"),
+        PDFDict
+      );
+
+      const uri = action?.lookupMaybe(
+        PDFName.of("URI"),
+        PDFString,
+        PDFHexString
+      );
+
+      if (!action || !uri) continue;
+
+      const currentUri = uri.decodeText();
+
+      // Synchronize GitHub hyperlink.
+      if (isGitHubUri(currentUri)) {
+        action.set(
+          PDFName.of("URI"),
+          PDFString.of(githubUrl)
+        );
+
+        githubUpdated++;
+        updated++;
+
+        continue;
+      }
+
+      // Synchronize Portfolio hyperlink.
+      if (isPortfolioUri(currentUri)) {
+        action.set(
+          PDFName.of("URI"),
+          PDFString.of(portfolioUrl)
+        );
+
+        portfolioUpdated++;
         updated++;
       }
     }
   }
 
-  if (updated === 0) throw new Error("No portfolio hyperlink found in the CV");
-  return { bytes: await doc.save(), updated };
+  // Ensure both expected links were found.
+  if (portfolioUpdated === 0) {
+    throw new Error(
+      "Portfolio hyperlink not found in CV."
+    );
+  }
+
+  if (githubUpdated === 0) {
+    throw new Error(
+      "GitHub hyperlink not found in CV."
+    );
+  }
+
+  // Return modified PDF.
+  return {
+    bytes: await doc.save(),
+    updated,
+    portfolioUpdated,
+    githubUpdated,
+  };
 }
