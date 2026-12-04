@@ -2,6 +2,7 @@ import { ABOUT, EDUCATION, EARLIER_WORK, EXPERIENCE, EXPERIENCE_VISIBLE, PROJECT
 import { GALLERY, PORTRAIT } from "@/data/photos";
 import { Photo } from "@/components/Photo";
 import { ProjectViewer } from "@/components/ProjectViewer";
+import { DownloadCvButton } from "@/components/DownloadCvButton";
 
 const wrap = "mx-auto w-full max-w-6xl px-6 md:px-10";
 const h2 = "font-display text-4xl font-semibold tracking-tight md:text-6xl";
@@ -18,7 +19,7 @@ export default function Page() {
               <li key={s}><a href={`#${s}`} className="capitalize hover:underline underline-offset-8">{s}</a></li>
             ))}
           </ul>
-          <a href={SITE.cv} className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink py-2`}>Download CV</a>
+          <DownloadCvButton href={SITE.cv} className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink py-2`}>Download CV</DownloadCvButton>
         </nav>
       </header>
 
@@ -200,7 +201,7 @@ export default function Page() {
             <div className="mt-12 flex flex-wrap gap-3 text-sm">
               <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer" className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">LinkedIn</a>
               <a href={SITE.socials.github} target="_blank" rel="noreferrer" className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">GitHub</a>
-              <a href={SITE.cv} className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">Download CV</a>
+              <DownloadCvButton href={SITE.cv} className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">Download CV</DownloadCvButton>
             </div>
           </div>
         </section>
