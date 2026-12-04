@@ -13,8 +13,8 @@ body { background: var(--white); color: var(--black); font-family: var(--font-sa
 :focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 .on-ink :focus-visible { outline-color: var(--white); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #000; color: #fff; padding: .5rem 1rem; }
-.shot { filter: grayscale(1) contrast(1.05); transition: filter .4s; }
-.group:hover .shot { filter: grayscale(0); }
+
+
 details > summary { list-style: none; cursor: pointer; } details > summary::-webkit-details-marker { display: none; }
 details[open] .plus { transform: rotate(45deg); }
 .plus { transition: transform .25s; }

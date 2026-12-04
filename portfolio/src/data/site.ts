@@ -239,14 +239,14 @@ export const EXPERIENCE_VISIBLE = 3;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-export type Shot = {
-  src: string;
-  alt: string;
-  kind: "browser" | "phone";
-  width: number;
-  height: number;
+export type Shot = { src: string; alt: string; width: number; height: number };
+export type Shots = {
   /** shown in the fake browser address bar */
   host?: string;
+  /** widescreen images; add as many as you like */
+  desktop?: Shot[];
+  /** phone-sized images; add as many as you like */
+  mobile?: Shot[];
 };
 
 export type Project = {
@@ -260,7 +260,7 @@ export type Project = {
   highlights: string[];
   stack: string[];
   href?: string;
-  shot?: Shot;
+  shots?: Shots;
   /** generative art, used when there is no screenshot */
   visual?: "chart";
   layout: "wide" | "wide-reverse";
@@ -287,13 +287,15 @@ export const PROJECTS: Project[] = [
     // ⚠ EDIT: add your real stack
     stack: ["AI model", "Web app", "Vercel"],
     href: "https://matchmind-lime.vercel.app",
-    shot: {
-      src: "/projects/matchmind.webp",
-      alt: "MatchMind AI home screen: 'Know the match before kick-off' with upcoming fixtures and win probabilities",
-      kind: "browser",
-      width: 1600,
-      height: 862,
+    shots: {
       host: "matchmind-lime.vercel.app",
+      desktop: [
+        { src: "/projects/matchmind-1.webp", alt: "MatchMind AI home: Know the match before kick-off, with an example prediction and today's matches", width: 1600, height: 900 },
+        { src: "/projects/matchmind-2.webp", alt: "MatchMind AI outcomes: every prediction saved, then checked against the final score", width: 1600, height: 900 },
+      ],
+      mobile: [
+        { src: "/projects/matchmind-mobile.webp", alt: "MatchMind AI on mobile: today's matches, next kick-off countdown and bottom navigation", width: 640, height: 1138 },
+      ],
     },
     layout: "wide",
   },
@@ -313,15 +315,38 @@ export const PROJECTS: Project[] = [
     // ⚠ EDIT: add your real stack
     stack: ["Web app", "Shipment tracking", "Vercel"],
     href: "https://site-jet-five-94.vercel.app",
-    shot: {
-      src: "/projects/nux-express.webp",
-      alt: "Nux Express home screen: 'Track your shipment with ease' with a tracking-number field over a dotted world map",
-      kind: "browser",
-      width: 1600,
-      height: 862,
+    shots: {
       host: "site-jet-five-94.vercel.app",
+      desktop: [{ src: "/projects/nux-express.webp", alt: "Nux Express home screen: Track your shipment with ease, with a tracking-number field over a dotted world map", width: 1600, height: 862 }],
     },
     layout: "wide-reverse",
+  },
+  {
+    id: "nufy-movies",
+    title: "Nufy Movies",
+    kicker: "Movie streaming and discovery · Web",
+    role: "Full Stack Developer",
+    badge: "Live",
+    summary:
+      "Finding something worth watching shouldn't take longer than watching it. Nufy is a movie platform where people browse by category, search titles, keep a personal list, see what's coming soon and watch or download free classics. Admins get their own view to manage the catalogue.",
+    highlights: [
+      "Featured hero, curated rows such as Free library, Made in Nigeria and Popular right now.",
+      "Title search, My list, Coming soon and a free-to-watch-and-download library.",
+      "Light and dark themes with a responsive mobile layout and admin access.",
+    ],
+    stack: ["React", "Express.js", "MongoDB", "TMDB API"],
+    href: "https://nufymovies.vercel.app",
+    shots: {
+      host: "nufymovies.vercel.app",
+      desktop: [
+        { src: "/projects/nufy-1.webp", alt: "Nufy home: featured Avengers: Doomsday hero with a poster carousel", width: 1600, height: 900 },
+        { src: "/projects/nufy-2.webp", alt: "Nufy home rows: Free to watch and download, and Made in Nigeria", width: 1600, height: 900 },
+      ],
+      mobile: [
+        { src: "/projects/nufy-mobile.webp", alt: "Nufy on mobile: free library and Made in Nigeria rows", width: 640, height: 1138 },
+      ],
+    },
+    layout: "wide",
   },
   {
     id: "gighive",
@@ -336,12 +361,8 @@ export const PROJECTS: Project[] = [
       "Booking workflows, secure authentication and session management.",
     ],
     stack: ["Flutter", "Dart", "Express.js", "MySQL", "Redis"],
-    shot: {
-      src: "/projects/gighive.webp",
-      alt: "GigHive provider home screen showing balance, quick actions, services and recent jobs",
-      kind: "phone",
-      width: 640,
-      height: 1297,
+    shots: {
+      mobile: [{ src: "/projects/gighive.webp", alt: "GigHive provider home screen showing balance, quick actions, services and recent jobs", width: 640, height: 1297 }],
     },
     layout: "wide",
   },
@@ -370,13 +391,6 @@ export const EARLIER_WORK = [
     year: "2023",
     stack: "Next.js · Redux Toolkit · Google Maps",
     href: "https://airmetriz.vercel.app",
-  },
-  {
-    title: "Nufy Movies",
-    role: "Full Stack Developer",
-    year: "2023",
-    stack: "React · Express · MongoDB · TMDB",
-    href: "https://nufymovies.vercel.app",
   },
   {
     title: "Nuelmart E-Commerce",

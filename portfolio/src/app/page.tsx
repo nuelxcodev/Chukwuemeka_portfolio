@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ABOUT, EDUCATION, EARLIER_WORK, EXPERIENCE, HERO, PROJECTS, SITE, STACK } from "@/data/site";
 import { GALLERY, PORTRAIT } from "@/data/photos";
 import { Photo } from "@/components/Photo";
+import { ProjectViewer } from "@/components/ProjectViewer";
 
 const wrap = "mx-auto w-full max-w-6xl px-6 md:px-10";
 const h2 = "font-display text-4xl font-semibold tracking-tight md:text-6xl";
@@ -66,10 +66,10 @@ export default function Page() {
               {ABOUT.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
             </div>
           </div>
-          <div className="mt-16 grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4" aria-label="Photos">
+          <div className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Photos">
             {GALLERY.map((g) => (
-              <figure key={g.file} className={`group relative ${g.span}`}>
-                <Photo file={g.file} alt={g.alt} className="size-full" />
+              <figure key={g.file} className="relative">
+                <Photo file={g.file} alt={g.alt} className="aspect-[4/5] w-full" />
                 <figcaption className="absolute bottom-0 left-0 bg-paper px-3 py-1 text-xs font-medium">{g.caption}</figcaption>
               </figure>
             ))}
@@ -84,14 +84,10 @@ export default function Page() {
               {PROJECTS.map((p, i) => (
                 <article key={p.id} className="group grid items-center gap-10 md:grid-cols-2">
                   <div className={i % 2 ? "md:order-2" : ""}>
-                    {p.shot ? (
-                      <div className="border border-ink bg-paper p-2">
-                        <Image src={p.shot.src} alt={p.shot.alt} width={p.shot.width} height={p.shot.height}
-                          sizes="(min-width:768px) 50vw, 100vw"
-                          className={`shot mx-auto h-auto ${p.shot.kind === "phone" ? "max-h-[520px] w-auto" : "w-full"}`} />
+                    {p.shots ? <ProjectViewer title={p.title} shots={p.shots} /> : (
+                      <div className="grid aspect-[16/11] place-items-center border border-ink bg-paper p-6 text-center">
+                        <p className="font-display text-2xl">Desktop app<span className="mt-2 block font-sans text-sm text-mute">Screenshots coming soon</span></p>
                       </div>
-                    ) : (
-                      <div className="grid aspect-[16/10] place-items-center border border-ink bg-paper font-display text-2xl">Desktop app</div>
                     )}
                   </div>
                   <div>
