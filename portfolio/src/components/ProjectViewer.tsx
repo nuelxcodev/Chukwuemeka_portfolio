@@ -43,8 +43,8 @@ export function ProjectViewer({ title, shots }: { title: string; shots: Shots })
       </div>
 
       {mode === "desktop" ? (
-        <div className="flex aspect-[16/11] flex-col border border-ink bg-paper">
-          <div className="flex h-8 shrink-0 items-center gap-2 border-b border-ink px-3" aria-hidden>
+        <div className="flex aspect-[16/11] flex-col bg-paper">
+          <div className="flex h-8 shrink-0 items-center gap-2 px-3" aria-hidden>
             <span className="size-2 rounded-full border border-ink" /><span className="size-2 rounded-full border border-ink" />
             <span className="ml-3 truncate text-xs text-mute">{shots.host}</span>
           </div>
@@ -54,8 +54,9 @@ export function ProjectViewer({ title, shots }: { title: string; shots: Shots })
         </div>
       ) : (
         <div className="flex justify-center py-2">
-          <div className="relative w-[13.5rem] rounded-[2.6rem] bg-ink p-[9px]">
-            <span className="absolute left-1/2 top-[15px] z-10 h-[18px] w-16 -translate-x-1/2 rounded-full bg-ink" aria-hidden />
+          <div className="relative w-[13.5rem] rounded-[2.6rem] bg-ink px-[9px] pb-[30px] pt-[32px]">
+            <span className="absolute left-1/2 top-[12px] h-1.5 w-14 -translate-x-1/2 rounded-full bg-paper/30" aria-hidden />
+            <span className="absolute bottom-[13px] left-1/2 h-1 w-20 -translate-x-1/2 rounded-full bg-paper/50" aria-hidden />
             <div className="relative overflow-hidden rounded-[2rem] bg-paper" style={{ aspectRatio: `${cur.width} / ${cur.height}` }}>
               <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="220px" className="object-cover object-top" />
             </div>
@@ -63,11 +64,12 @@ export function ProjectViewer({ title, shots }: { title: string; shots: Shots })
         </div>
       )}
 
+      {cur.label && <p className="mt-3 text-center text-sm font-medium">{cur.label}</p>}
       {list.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {list.map((s, n) => (
             <button key={s.src} type="button" onClick={() => setI(n)} aria-label={`Show image ${n + 1}`} aria-current={n === i}
-              className={`relative h-14 w-20 overflow-hidden border ${n === i ? "border-2 border-ink" : "border-line opacity-60 hover:opacity-100"}`}>
+              className={`relative overflow-hidden border ${mode === "mobile" ? "h-16 w-8" : "h-14 w-20"} ${n === i ? "border-2 border-ink" : "border-line opacity-60 hover:opacity-100"}`}>
               <Image src={s.src} alt="" fill sizes="80px" className="object-cover object-top" />
             </button>
           ))}

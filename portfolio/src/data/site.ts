@@ -239,7 +239,7 @@ export const EXPERIENCE_VISIBLE = 3;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-export type Shot = { src: string; alt: string; width: number; height: number };
+export type Shot = { src: string; alt: string; width: number; height: number; label?: string };
 export type Shots = {
   /** shown in the fake browser address bar */
   host?: string;
@@ -269,6 +269,9 @@ export type Project = {
 export const PROJECTS_HEADING = "Things I've *shipped* and am shipping.";
 export const PROJECTS_LEDE =
   "A football-analysis AI, a logistics platform, a mobile marketplace and a desktop tool: different problems, built with the same care for the people using them.";
+
+/** The first N projects are always open; the rest fold away. */
+export const PROJECTS_VISIBLE = 3;
 
 export const PROJECTS: Project[] = [
   {
@@ -362,7 +365,15 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["Flutter", "Dart", "Express.js", "MySQL", "Redis"],
     shots: {
-      mobile: [{ src: "/projects/gighive.webp", alt: "GigHive provider home screen showing balance, quick actions, services and recent jobs", width: 640, height: 1297 }],
+      mobile: [
+        { src: "/projects/gighive-onboarding.webp", alt: "GigHive Onboarding screen: Any skill, right near you", label: "Onboarding", width: 390, height: 844 },
+        { src: "/projects/gighive-home.webp", alt: "GigHive Home screen: search, request now, browse skills and top rated pros", label: "Home", width: 390, height: 844 },
+        { src: "/projects/gighive-discover-map.webp", alt: "GigHive Discover map with nearby drummers within 8 km", label: "Discover map", width: 390, height: 844 },
+        { src: "/projects/gighive-pro-profile.webp", alt: "GigHive Professional profile with rating, jobs done and packages", label: "Pro profile", width: 390, height: 844 },
+        { src: "/projects/gighive-booking-flow.webp", alt: "GigHive Booking flow: package, date and time, location and notes", label: "Booking flow", width: 390, height: 844 },
+        { src: "/projects/gighive-checkout.webp", alt: "GigHive Secure checkout with escrow protection", label: "Checkout", width: 390, height: 844 },
+        { src: "/projects/gighive-booking-success.webp", alt: "GigHive Payment secured confirmation with start code", label: "Booking success", width: 390, height: 844 },
+      ],
     },
     layout: "wide",
   },

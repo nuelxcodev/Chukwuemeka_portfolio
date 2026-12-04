@@ -1,4 +1,4 @@
-import { ABOUT, EDUCATION, EARLIER_WORK, EXPERIENCE, HERO, PROJECTS, SITE, STACK } from "@/data/site";
+import { ABOUT, EDUCATION, EARLIER_WORK, EXPERIENCE, EXPERIENCE_VISIBLE, PROJECTS_VISIBLE, HERO, PROJECTS, SITE, STACK } from "@/data/site";
 import { GALLERY, PORTRAIT } from "@/data/photos";
 import { Photo } from "@/components/Photo";
 import { ProjectViewer } from "@/components/ProjectViewer";
@@ -25,13 +25,13 @@ export default function Page() {
       <main id="main">
         {/* HERO */}
         <section id="top" className={`${wrap} grid gap-12 pb-20 pt-14 [&>*]:min-w-0 md:grid-cols-[1.25fr_1fr] md:items-end md:pt-24`}>
-          <div>
+          <div className="@container">
             {SITE.openToWork && (
               <p className="mb-8 inline-flex items-center gap-2 border border-ink px-3 py-1 text-sm">
                 <span className="size-2 rounded-full bg-ink" aria-hidden />{SITE.statusText}
               </p>
             )}
-            <h1 className="font-display text-[clamp(2.4rem,11.5vw,4rem)] font-semibold leading-[.95] tracking-tight sm:text-7xl lg:text-[7.5rem]">
+            <h1 className="font-display text-[clamp(2.4rem,11.5vw,4rem)] font-semibold leading-[.95] tracking-tight md:text-[13cqw]">
               Chukwuemeka<br />Ekine
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-snug md:text-2xl">
@@ -80,42 +80,47 @@ export default function Page() {
         <section id="work" className="border-t border-ink bg-wash py-24 md:py-32">
           <div className={wrap}>
             <h2 className={h2}>Selected work</h2>
-            <div className="mt-16 space-y-24">
-              {PROJECTS.filter((p) => p.shots).map((p, i) => (
-                <article key={p.id} className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2">
-                  <div className={i % 2 ? "md:order-2" : ""}>
+            <div className="mt-12 border-t border-ink">
+              {PROJECTS.map((p, i) => {
+                const title = (
+                  <span>
+                    <span className="flex items-center gap-3">
+                      <span className="font-display text-2xl font-semibold md:text-4xl">{p.title}</span>
+                      {p.badge && <span className="border border-ink px-2 py-0.5 text-xs">{p.badge}</span>}
+                    </span>
+                    <span className="mt-1 block text-sm text-mute">{p.kicker}</span>
+                  </span>
+                );
+                const body = (
+                  <div className={`grid gap-10 pb-12 pt-6 [&>*]:min-w-0 ${p.shots ? "md:grid-cols-2" : ""}`}>
                     {p.shots && <ProjectViewer title={p.title} shots={p.shots} />}
-                  </div>
-                  <div>
-                    <p className="text-sm text-mute">{p.kicker}</p>
-                    <h3 className="mt-2 font-display text-3xl font-semibold md:text-4xl">{p.title}</h3>
-                    <p className="mt-4 leading-relaxed">{p.summary}</p>
-                    <ul className="mt-5 space-y-2 border-t border-ink pt-5 text-sm">
-                      {p.highlights.map((h) => <li key={h}>{h}</li>)}
-                    </ul>
-                    <p className="mt-5 text-sm text-mute">{p.stack.join(", ")}</p>
-                    {p.href && <a href={p.href} target="_blank" rel="noreferrer" className={`${btn} mt-6 hover:bg-ink hover:text-paper`}>Visit live site</a>}
-                  </div>
-                </article>
-              ))}
-            </div>
-            {PROJECTS.some((p) => !p.shots) && (
-              <div className="mt-16 border-t border-ink">
-                {PROJECTS.filter((p) => !p.shots).map((p) => (
-                  <details key={p.id} className="border-b border-line py-5">
-                    <summary className="flex items-center justify-between gap-4">
-                      <span><span className="block font-display text-2xl font-semibold">{p.title}</span><span className="text-sm text-mute">{p.kicker}</span></span>
-                      <span className="plus text-2xl" aria-hidden>+</span>
-                    </summary>
-                    <div className="mt-5 max-w-2xl">
+                    <div className="max-w-2xl">
                       <p className="leading-relaxed">{p.summary}</p>
-                      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-                      <p className="mt-4 text-sm text-mute">{p.stack.join(", ")}</p>
+                      <ul className="mt-5 space-y-2 border-t border-ink pt-5 text-sm">
+                        {p.highlights.map((h) => <li key={h}>{h}</li>)}
+                      </ul>
+                      <p className="mt-5 text-sm text-mute">{p.stack.join(", ")}</p>
+                      {p.href && <a href={p.href} target="_blank" rel="noreferrer" className={`${btn} mt-6 hover:bg-ink hover:text-paper`}>Visit live site</a>}
                     </div>
+                  </div>
+                );
+                /* the three most recent projects are always open; older ones fold away */
+                return i < PROJECTS_VISIBLE ? (
+                  <div key={p.id} className="border-b border-line pt-8">
+                    {title}
+                    {body}
+                  </div>
+                ) : (
+                  <details key={p.id} className="group border-b border-line">
+                    <summary className="flex items-center justify-between gap-4 py-6 hover:bg-paper">
+                      {title}
+                      <span className="plus text-3xl" aria-hidden>+</span>
+                    </summary>
+                    {body}
                   </details>
-                ))}
-              </div>
-            )}
+                );
+              })}
+            </div>
             <h3 className="mt-24 font-display text-2xl font-semibold">Earlier work</h3>
             <ul className="mt-4 border-t border-ink">
               {EARLIER_WORK.map((w) => (
@@ -134,19 +139,33 @@ export default function Page() {
         <section id="experience" className={`${wrap} py-24 md:py-32`}>
           <h2 className={h2}>Experience</h2>
           <div className="mt-12 border-t border-ink">
-            {EXPERIENCE.map((j, i) => (
-              <details key={j.role + j.company} open={i === 0} className="border-b border-line py-6">
-                <summary className="grid items-start gap-2 md:grid-cols-[1fr_2fr_auto] md:gap-8">
+            {EXPERIENCE.map((j, i) => {
+              const head = (
+                <>
                   <span className="text-sm text-mute">{j.period}</span>
                   <span><span className="block font-display text-2xl font-semibold">{j.role}</span><span className="text-mute">{j.company}, {j.location}</span></span>
-                  <span className="plus hidden text-2xl md:block" aria-hidden>+</span>
-                </summary>
+                </>
+              );
+              const body = (
                 <div className="mt-5 md:ml-[calc(33.3%+1rem)] md:max-w-2xl">
                   <p className="leading-relaxed">{j.summary}</p>
                   <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
                 </div>
-              </details>
-            ))}
+              );
+              const grid = "grid items-start gap-2 md:grid-cols-[1fr_2fr_auto] md:gap-8";
+              /* the three most recent roles are always open; older ones fold away */
+              return i < EXPERIENCE_VISIBLE ? (
+                <div key={j.role + j.company} className="border-b border-line py-6">
+                  <div className={grid}>{head}</div>
+                  {body}
+                </div>
+              ) : (
+                <details key={j.role + j.company} className="border-b border-line py-6">
+                  <summary className={grid}>{head}<span className="plus hidden text-2xl md:block" aria-hidden>+</span></summary>
+                  {body}
+                </details>
+              );
+            })}
           </div>
         </section>
 
