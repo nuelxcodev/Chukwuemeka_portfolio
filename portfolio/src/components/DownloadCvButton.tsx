@@ -10,7 +10,7 @@ const ORIGINAL_CV_URL = "/api/cv?raw=1";
  * GitHub profile URL.
  * Update this whenever your GitHub profile changes.
  */
-export const GITHUB_URL = "https://github.com/nuelxcodev";
+const GITHUB_URL = "https://github.com/nuelxcodev";
 function save(href: string) {
   const a = document.createElement("a");
   a.href = href;
