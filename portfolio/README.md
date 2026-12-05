@@ -21,7 +21,7 @@ All copy lives in `src/data/site.ts` (unchanged from v2). Replace `public/Chukwu
 |---|---|
 | Name, role, skills, jobs, projects, earlier projects, education | `src/data/site.ts` |
 | Email, phones, GitHub, LinkedIn, portfolio, city | `src/data/contact.ts` |
-| Headline, summary, which projects to show, job "Technologies" lines | `src/data/cv.ts` |
+| Headline, summary, highlights strip, skill groups, tailored job bullets, project order | `src/data/cv.ts` (these override site.ts, so edit them there) |
 
 The generator is `src/lib/cv.ts`. The Download CV button builds the PDF in the browser
 (`src/components/DownloadCvButton.tsx`, portfolio link = the address the visitor is on); the plain link
@@ -33,3 +33,11 @@ clickable links, document title/author/keywords set. It is limited to 2 A4 pages
 content grows it shrinks the type slightly, then drops the earlier-projects list, then the last projects.
 
 `private/cv-original-backup.pdf` is your old hand-made CV, kept for reference. Nothing reads it.
+
+## Light and dark theme
+The header has a toggle. Light is the original black-on-white design; dark is the same palette inverted (white on black, with lighter greys for small text).
+The first visit follows the visitor's device setting and the choice is remembered. To make light the default for everyone, change the `matchMedia` check in `src/lib/themeScript.ts` to `false`.
+The downloaded CV is always the light, print-ready version.
+
+## Experience section
+`EXPERIENCE_VISIBLE` in `src/data/site.ts` is how many roles stay open (now 2). The rest fold away behind a "+".

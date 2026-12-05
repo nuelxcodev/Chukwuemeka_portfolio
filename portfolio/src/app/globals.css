@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-:root { --white:#fff; --black:#000; --mute:#595959; --line:#e4e4e4; --wash:#f4f4f4; }
+:root { --white:#fff; --black:#000; --mute:#595959; --line:#e4e4e4; --wash:#f4f4f4; color-scheme: light; }
+/* Dark theme = the light palette inverted: --white is now black and --black is now white, so every
+   "paper"/"ink" class flips on its own. Only the greys are tuned so small text keeps its contrast. */
+:root[data-theme="dark"] { --white:#000; --black:#fff; --mute:#a3a3a3; --line:#2b2b2b; --wash:#111; color-scheme: dark; }
 @theme inline {
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-display: var(--font-head), system-ui, sans-serif;
@@ -12,10 +15,12 @@ body { overflow-x: clip; background: var(--white); color: var(--black); font-fam
 ::selection { background: var(--black); color: var(--white); }
 :focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 .on-ink :focus-visible { outline-color: var(--white); }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #000; color: #fff; padding: .5rem 1rem; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--black); color: var(--white); padding: .5rem 1rem; }
 
 
 details > summary { list-style: none; cursor: pointer; } details > summary::-webkit-details-marker { display: none; }
 details[open] .plus { transform: rotate(45deg); }
 .plus { transition: transform .25s; }
+/* smooth colour change when the theme is toggled (class is added by ThemeToggle, never under reduced motion) */
+html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

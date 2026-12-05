@@ -46,10 +46,11 @@ const LEFT = M.left;
 const RIGHT = PAGE_W - M.right;
 const WIDTH = RIGHT - LEFT;
 
-const ACCENT = rgb(0.09, 0.25, 0.46);
-const INK = rgb(0.09, 0.09, 0.09);
-const MUTED = rgb(0.33, 0.33, 0.33);
-const HAIR = rgb(0.78, 0.82, 0.88);
+const ACCENT = rgb(0.08, 0.2, 0.4); // deep navy, used sparingly
+const INK = rgb(0.1, 0.1, 0.11);
+const MUTED = rgb(0.38, 0.39, 0.42);
+const HAIR = rgb(0.8, 0.82, 0.85);
+const TINT = rgb(0.94, 0.95, 0.97);
 
 /* ------------------------------------------------------------------ */
 /* Small layout engine: rows -> blocks (kept together) -> pages        */
@@ -118,6 +119,12 @@ function addUriLink(doc: PDFDocument, page: Page, rect: [number, number, number,
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
 
+/** Projects to show, in the order set in cv.ts (or site order when none is set). */
+function chosenProjects() {
+  if (!CV.projectIds) return [...PROJECTS];
+  return CV.projectIds.flatMap((id) => PROJECTS.filter((p) => p.id === id));
+}
+
 interface Options {
   size: number; // body font size
   earlierWork: boolean;
@@ -127,7 +134,7 @@ interface Options {
 function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options): Block[] {
   const safe = makeSafe(f.regular);
   const S = o.size;
-  const lead = S * 1.27;
+  const lead = S * 1.3;
 
   const draw = (page: Page, s: string, x: number, y: number, font: PDFFont, size: number, color = INK) =>
     page.drawText(safe(s), { x, y, size, font, color });
@@ -182,7 +189,7 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
         h: lead,
         draw: (page, top) => {
           const y = base(top, S, lead);
-          if (i === 0) draw(page, "\u2022", LEFT + 4, y, f.regular, S, ACCENT);
+          if (i === 0) draw(page, "\u2022", LEFT + 4, y, f.regular, S, MUTED);
           draw(page, line, LEFT + 14, y, f.regular, S);
         },
       }))
@@ -195,7 +202,7 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
         draw: (page, top) => {
           const size = S + 0.5;
           draw(page, title, LEFT, top - size - 1.5, f.bold, size, ACCENT);
-          page.drawRectangle({ x: LEFT, y: top - size - 5, width: WIDTH, height: 0.7, color: ACCENT, borderWidth: 0 });
+          page.drawRectangle({ x: LEFT, y: top - size - 5, width: WIDTH, height: 0.6, color: HAIR, borderWidth: 0 });
         },
       },
     ];
@@ -207,12 +214,12 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
   /* ---- header ---- */
   const header: Block = [];
   header.push({
-    h: 27,
-    draw: (page, top) => draw(page, SITE.fullName, LEFT, top - 21, f.bold, 22, ACCENT),
+    h: 31,
+    draw: (page, top) => draw(page, SITE.fullName, LEFT, top - 24, f.bold, 26, ACCENT),
   });
   header.push({
     h: S * 1.9,
-    draw: (page, top) => draw(page, CV.headline, LEFT, top - S * 1.2 - 1, f.bold, S + 1.8, INK),
+    draw: (page, top) => draw(page, CV.headline, LEFT, top - S * 1.2 - 1, f.regular, S + 2.4, INK),
   });
 
   type Seg = { text: string; href?: string };
@@ -266,7 +273,21 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
       draw: (page, top) => draw(page, SITE.statusText, LEFT, base(top, S, lead), f.italic, S, MUTED),
     });
   }
-  header.push(gap(5));
+  header.push(gap(7));
+  if (CV.highlights.length) {
+    const text = CV.highlights.join("   \u2022   ");
+    // never let the strip run past the box: shrink the type until it fits
+    let stripSize = S;
+    while (stripSize > 7 && widthOf(f.bold, stripSize, text) > WIDTH - 20) stripSize -= 0.2;
+    header.push({
+      h: lead + 10,
+      draw: (page, top) => {
+        page.drawRectangle({ x: LEFT, y: top - lead - 8, width: WIDTH, height: lead + 8, color: TINT, borderWidth: 0 });
+        draw(page, text, LEFT + 10, base(top - 4, stripSize, lead), f.bold, stripSize, ACCENT);
+      },
+    });
+    header.push(gap(4));
+  }
   blocks.push(header);
 
   /* ---- summary ---- */
@@ -276,7 +297,7 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
   blocks.push(
     ...section("TECHNICAL SKILLS", [
       [
-        ...STACK.flatMap((g) => para(g.items.join(", "), f.regular, S, LEFT, INK, lead, `${g.group}: `, true)),
+        ...(CV.skills ?? STACK).flatMap((g) => para(g.items.join(", "), f.regular, S, LEFT, INK, lead, `${g.group}: `, true)),
         gap(6),
       ],
     ])
@@ -290,14 +311,19 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
       draw: (page, top) => {
         const y = base(top, S + 0.6, lead + 1);
         draw(page, job.role, LEFT, y, f.bold, S + 0.6, INK);
-        drawRight(page, dates(job.period), y, f.regular, S, INK);
+        drawRight(page, dates(job.period), y, f.regular, S, MUTED);
       },
     });
     rows.push({
       h: lead,
-      draw: (page, top) => draw(page, `${job.company}, ${job.location}`, LEFT, base(top, S, lead), f.italic, S, MUTED),
+      draw: (page, top) => {
+        const y = base(top, S, lead);
+        draw(page, job.company, LEFT, y, f.bold, S, ACCENT);
+        const w = widthOf(f.bold, S, job.company);
+        draw(page, `  |  ${job.location}`, LEFT + w, y, f.regular, S, MUTED);
+      },
     });
-    rows.push(...bullets(job.points));
+    rows.push(...bullets(CV.experience?.[job.company] ?? job.points));
     if (CV.showJobTechnologies && job.tags.length) {
       rows.push(...para(job.tags.join(", "), f.italic, S, LEFT, MUTED, lead, "Technologies: ", true));
     }
@@ -307,7 +333,7 @@ function buildBlocks(doc: PDFDocument, f: Fonts, contact: CvContact, o: Options)
   blocks.push(...section("PROFESSIONAL EXPERIENCE", jobs));
 
   /* ---- projects ---- */
-  const chosen = (CV.projectIds ? PROJECTS.filter((p) => CV.projectIds!.includes(p.id)) : PROJECTS).slice(0, o.projectCount);
+  const chosen = chosenProjects().slice(0, o.projectCount);
   const projectBlocks: Block[] = chosen.map((p) => {
     const rows: Row[] = [];
     rows.push({
@@ -425,7 +451,7 @@ export async function buildCv(contact: CvContact = cvContact()): Promise<Uint8Ar
   };
 
   // Try the full CV at a comfortable size; shrink the type a little; only then drop optional items.
-  const total = CV.projectIds ? PROJECTS.filter((p) => CV.projectIds!.includes(p.id)).length : PROJECTS.length;
+  const total = chosenProjects().length;
   const attempts: Omit<Options, "size">[] = [{ earlierWork: true, projectCount: total }, { earlierWork: false, projectCount: total }];
   for (let n = total - 1; n >= 1; n--) attempts.push({ earlierWork: false, projectCount: n });
 
@@ -448,7 +474,7 @@ export async function buildCv(contact: CvContact = cvContact()): Promise<Uint8Ar
   doc.setTitle(`${SITE.fullName} - CV`);
   doc.setAuthor(SITE.fullName);
   doc.setSubject(`${SITE.role} CV`);
-  doc.setKeywords(STACK.flatMap((g) => [...g.items]));
+  doc.setKeywords((CV.skills ?? STACK).flatMap((g) => [...g.items]));
   doc.setCreator("Portfolio CV builder");
   doc.setProducer("pdf-lib");
   doc.catalog.set(PDFName.of("Lang"), PDFString.of("en-US"));

@@ -9,9 +9,9 @@ import { CONTACT as CONTACT_INFO } from "./contact";
 export const SITE = {
   name: "Chukwuemeka Ekine",
   fullName: "Chukwuemeka Emmanuel Ekine",
-  role: "Backend Engineer",
+  role: "Mobile & Full-Stack Developer",
   company: "Nuel Technologies",
-  tagline: "I build scalable APIs, mobile apps and the interfaces on top of them.",
+  tagline: "I build mobile apps in React Native and Flutter, and the web and API work behind them.",
   location: CONTACT_INFO.location,
   timezone: "Africa/Lagos",
   email: CONTACT_INFO.email,
@@ -43,8 +43,8 @@ export const NAV = [
 ] as const;
 
 export const HERO = {
-  line: "building scalable APIs, mobile apps and the interfaces on top of them.",
-  sub: "Five-plus years across web, mobile and desktop. I like turning loose requirements into reliable, secure systems, and making sure they feel good to use.",
+  line: "Mobile and full-stack developer building React Native and Flutter apps, and the APIs and web interfaces behind them.",
+  sub: "Five-plus years across web, mobile and desktop, often as the only developer on a project. I like turning a loose idea into something reliable, and making sure it feels good to use.",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -57,8 +57,8 @@ export const SNAPSHOT = {
   facts: [
     { label: "Current role", value: "Backend Engineer · Nuel Technologies" },
     { label: "Experience", value: "5+ years · 5 engineering teams" },
-    { label: "Core stack", value: "Node.js · Express · MySQL · React · Next.js · TypeScript" },
-    { label: "Also ships", value: "React Native · Flutter · Electron" },
+    { label: "Core stack", value: "React Native · Flutter · React · Next.js · Node.js · TypeScript" },
+    { label: "Also works with", value: "Express · MySQL · MongoDB · Electron" },
     { label: "Based in", value: "Lagos, Nigeria · WAT (UTC+1)" },
     { label: "Education", value: "Information Technology, FUTO (currently enrolled)" },
   ],
@@ -69,11 +69,11 @@ export const SNAPSHOT = {
 /* ------------------------------------------------------------------ */
 
 export const ABOUT = {
-  heading: "Full-stack range, *backend depth.*",
+  heading: "Mobile first, *full-stack capable.*",
   paragraphs: [
-    "Hi, I'm Chukwuemeka. I'm a software engineer based in Lagos with more than five years of experience building full-stack applications. I started as a software engineer intern at Naving Technologies in 2021, and since then I've worked across five engineering teams, shipping web apps, mobile apps and desktop software along the way.",
-    "JavaScript is where I'm most at home: React, Next.js, Node.js, Express and TypeScript, with MongoDB and MySQL behind them. But I choose tools for the job, not the other way round, so I've also built with React Native, Flutter, Python (Django) and C# (ASP.NET Core). Whatever the stack, I care about the same things: responsive interfaces, clean RESTful integrations, and real-time updates that just work.",
-    "Today I'm a Backend Engineer at Nuel Technologies, where I design backend architectures, build secure APIs with Node.js and Express, and implement authentication and role-based access control on top of MySQL. I also help the team set the engineering standards and code-review habits that keep products maintainable as they grow. I work the agile way, in scrums and small iterations, close to the frontend and mobile teams, and I enjoy mentoring other developers as much as shipping features myself.",
+    "Hi, I'm Chukwuemeka, a software developer based in Lagos with more than five years of experience building web and mobile apps. I started as an intern at Naving Technologies in 2021 and have since worked with five teams, often as the only developer on a project, which taught me to take a feature from first idea to release.",
+    "My focus is mobile. I build cross-platform apps with React Native and Flutter, including a sports betting app that I built from scratch as the only mobile developer, and GigHive, a location-based service marketplace in Flutter. I also work across the stack with React, Next.js, Node.js, Express and TypeScript, backed by MySQL and MongoDB, so I can build the screens and the APIs behind them.",
+    "Right now I'm a Backend Engineer at Nuel Technologies, where I build RESTful APIs with Node.js and Express, design MySQL databases and implement authentication and role-based access control. I like working in small iterations, with scrums and code reviews, close to the people who use what I build, and I'm always picking up something new.",
   ],
   stats: [
     { value: 5, suffix: "+", label: "Years building" },
@@ -95,27 +95,7 @@ export const FIT_LEDE =
 
 export const FIT: Fit[] = [
   {
-    role: "Backend Engineer",
-    pitch: "Secure, maintainable APIs and data layers that web and mobile teams can build on.",
-    evidence: [
-      "Backend Engineer at Nuel Technologies: Node.js and Express APIs, MySQL, authentication and role-based access control.",
-      "GigHive: marketplace services built on Express, MySQL and Redis.",
-      "Data Management Desktop App: Express APIs backed by MongoDB.",
-    ],
-    tags: ["Node.js", "Express", "MySQL", "Redis", "RBAC"],
-  },
-  {
-    role: "Full-Stack Engineer",
-    pitch: "End-to-end ownership, from the database schema to the screen.",
-    evidence: [
-      "Associate Software Engineer at Ochefi Technologies: MERN web applications.",
-      "Data Management Desktop App: Electron, React, Express and MongoDB in one product.",
-      "MatchMind AI and Nux Express: live web products.",
-    ],
-    tags: ["MERN", "Next.js", "TypeScript"],
-  },
-  {
-    role: "Mobile Engineer",
+    role: "Mobile Developer",
     pitch: "Cross-platform apps with live data and a smooth, native-feeling experience.",
     evidence: [
       "Carrot Suit: sole mobile developer on a sports betting app in React Native, shipped to Android and iOS.",
@@ -125,8 +105,28 @@ export const FIT: Fit[] = [
     tags: ["React Native", "Flutter", "Dart"],
   },
   {
-    role: "Frontend & Dashboard Engineer",
-    pitch: "Fast, role-aware interfaces and data visualisation that stay quick on large datasets.",
+    role: "Full-Stack Developer",
+    pitch: "Features built end to end, from the database to the screen.",
+    evidence: [
+      "Associate Software Engineer at Ochefi Technologies: MERN web applications.",
+      "Data Management Desktop App: Electron, React, Express and MongoDB in one product.",
+      "MatchMind AI and Nux Express: live web products.",
+    ],
+    tags: ["MERN", "Next.js", "TypeScript"],
+  },
+  {
+    role: "Backend Developer",
+    pitch: "Secure, maintainable APIs that web and mobile apps can build on.",
+    evidence: [
+      "Backend Engineer at Nuel Technologies: Node.js and Express APIs, MySQL, authentication and role-based access control.",
+      "GigHive: marketplace services built on Express, MySQL and Redis.",
+      "Data Management Desktop App: Express APIs backed by MongoDB.",
+    ],
+    tags: ["Node.js", "Express", "MySQL", "Redis", "RBAC"],
+  },
+  {
+    role: "Frontend Developer",
+    pitch: "Responsive, role-aware interfaces and data visualisation that stay quick on large datasets.",
     evidence: [
       "iHealth and Wellness: admin dashboard with role-based interfaces and data visualisation.",
       "Data Management Desktop App: interactive Chart.js analytics.",
@@ -151,7 +151,7 @@ export type Job = {
   tags: string[];
 };
 
-/** Newest first. The page shows the first three and folds the rest. */
+/** Newest first. The page shows the first two roles and folds the rest. */
 export const EXPERIENCE: Job[] = [
   {
     role: "Backend Engineer",
@@ -160,14 +160,13 @@ export const EXPERIENCE: Job[] = [
     period: "Dec 2024 — Present",
     current: true,
     summary:
-      "I design and build the backend systems behind Nuel's web and mobile products, from the first database schema to production-ready APIs. I work alongside the frontend and mobile teams to turn product requirements into a clear technical architecture, and I help keep quality high through shared standards and code review.",
+      "I build and maintain the backend for Nuel's web and mobile products, from database design to production-ready APIs. I work alongside the frontend and mobile developers to turn product requirements into working features.",
     points: [
-      "Lead the backend engineering team in building software products from the ground up.",
-      "Design and implement scalable backend architectures for web and mobile applications.",
-      "Develop secure, maintainable RESTful APIs with Node.js and Express.js.",
+      "Build secure, maintainable RESTful APIs with Node.js and Express.js for web and mobile applications.",
       "Design and manage relational databases in MySQL, and optimise their performance and scalability.",
       "Implement authentication, authorisation and role-based access control.",
-      "Establish backend development standards, code-review processes and engineering best practices.",
+      "Plan the backend architecture with frontend and mobile developers so APIs and requirements are agreed early.",
+      "Follow code-review practices and engineering best practices to keep the codebase maintainable.",
     ],
     tags: ["Node.js", "Express", "MySQL", "RBAC"],
   },
@@ -177,14 +176,13 @@ export const EXPERIENCE: Job[] = [
     location: "United States",
     period: "Mar 2025 — Nov 2025",
     summary:
-      "A volunteer engagement where I took ownership of the frontend for an internal admin dashboard. The focus was a clean, scalable React architecture, interfaces that adapt to each user's role, and data visualisation that stays responsive even with large datasets.",
+      "A volunteer engagement building the frontend of an internal admin dashboard: a clean React structure, interfaces that adapt to each user's role, and data visualisation that stays responsive with large datasets.",
     points: [
-      "Led the development of a comprehensive admin dashboard for internal system management.",
-      "Designed the frontend architecture with React.js and Tailwind CSS.",
+      "Built the frontend of an internal admin dashboard for system management with React.js and Tailwind CSS.",
       "Built role-based access control interfaces and data-visualisation components.",
       "Optimised performance and UI responsiveness across large datasets.",
       "Worked closely with backend engineers to integrate secure APIs.",
-      "Mentored developers and enforced clean-code standards.",
+      "Followed clean-code standards across the dashboard codebase.",
     ],
     tags: ["React", "Tailwind CSS", "Dashboards", "RBAC UI"],
   },
@@ -235,7 +233,7 @@ export const EXPERIENCE: Job[] = [
   },
 ];
 
-export const EXPERIENCE_VISIBLE = 3;
+export const EXPERIENCE_VISIBLE = 2;
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
@@ -411,7 +409,7 @@ export const EARLIER_WORK = [
     role: "Frontend Architect",
     year: "2022",
     stack: "React · Context API · Stripe",
-    summary: "An e-commerce store. I architected the React frontend, using Context API for state and Stripe for payments.", // ⚠ EDIT: refine this description
+    summary: "An e-commerce store. I built the React frontend, using Context API for state and Stripe for payments.", // ⚠ EDIT: refine this description
     href: "https://nuelmart.netlify.app",
   },
 ];
@@ -422,16 +420,20 @@ export const EARLIER_WORK = [
 
 export const STACK_HEADING = "Tools I reach for *daily.*";
 export const STACK_LEDE =
-  "JavaScript and TypeScript are where I'm fastest, but I pick tools for the problem in front of me: a relational or document database, a native-feeling mobile app or a fast web one.";
+  "I'm fastest in JavaScript and TypeScript, and I build mobile apps in React Native and Flutter. I pick the tool for the problem in front of me.";
 
 export const STACK = [
+  {
+    group: "Mobile",
+    items: ["React Native", "Flutter", "Dart", "Android & iOS"],
+  },
   {
     group: "Languages",
     items: ["JavaScript (ES6)", "TypeScript", "Python", "C#", "Dart"],
   },
   {
-    group: "Frontend & mobile",
-    items: ["React", "Next.js", "React Native", "Flutter", "Tailwind CSS", "Three.js", "Electron"],
+    group: "Web & desktop",
+    items: ["React", "Next.js", "Tailwind CSS", "Electron", "Three.js"],
   },
   {
     group: "Backend",
@@ -454,16 +456,16 @@ export const STACK = [
 export const FAQ_HEADING = "Questions recruiters *ask first.*";
 export const FAQ = [
   {
-    q: "What roles are you best suited for?",
-    a: "Backend and full-stack engineering are my strongest fit. I'm currently a Backend Engineer, and I've also shipped mobile apps in React Native and Flutter and built dashboards in React, so I'm comfortable on cross-functional teams.",
+    q: "What roles are you looking for?",
+    a: "Junior to mid-level mobile developer roles (React Native or Flutter) and full-stack developer roles. I'm currently a Backend Engineer, so I'm comfortable with APIs and databases as well as the app itself.",
   },
   {
     q: "What is your core tech stack?",
-    a: "JavaScript and TypeScript, with Node.js and Express on the backend, React and Next.js on the frontend, and MySQL, MongoDB and Redis for data. I've also worked with Python (Django), C# (ASP.NET Core) and Flutter (Dart), and I use Docker and CI/CD pipelines on Netlify and Vercel to ship.",
+    a: "React Native and Flutter for mobile, JavaScript and TypeScript with React and Next.js for web, and Node.js, Express, MySQL, MongoDB and Redis behind them. I've also worked with Python (Django) and C# (ASP.NET Core), and I use Docker and CI/CD pipelines on Netlify and Vercel to ship.",
   },
   {
-    q: "Have you led or mentored other engineers?",
-    a: "Yes. At Nuel Technologies I lead the backend engineering team's work and help set our standards and code-review process. At iHealth and Wellness I mentored developers and enforced clean-code practices as Principal Frontend Engineer (volunteer).",
+    q: "Have you worked alone or in a team?",
+    a: "Both. In most of my roles I was the only developer on my part of the product, so I'm used to owning a feature from the first screen to release. I also work with frontend, mobile and backend teammates in scrums and code reviews, and I'm happy to learn from more experienced engineers.",
   },
   {
     q: "How do you work with a team?",
@@ -485,5 +487,5 @@ export const FAQ = [
 
 export const CONTACT = {
   heading: "Let's build\n*something* great.",
-  lede: "If you're hiring for a backend, full-stack or mobile role, or you have something interesting to build, I'd love to hear about it. Send a note below or email me directly.",
+  lede: "If you're hiring for a junior or mid-level mobile or full-stack role, or you have something interesting to build, I'd love to hear about it. Send a note below or email me directly.",
 } as const;

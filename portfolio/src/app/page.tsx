@@ -3,6 +3,7 @@ import { GALLERY, PORTRAIT } from "@/data/photos";
 import { Photo } from "@/components/Photo";
 import { ProjectViewer } from "@/components/ProjectViewer";
 import { DownloadCvButton } from "@/components/DownloadCvButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const wrap = "mx-auto w-full max-w-6xl px-6 md:px-10";
 const h2 = "font-display text-4xl font-semibold tracking-tight md:text-6xl";
@@ -19,7 +20,10 @@ export default function Page() {
               <li key={s}><a href={`#${s}`} className="capitalize hover:underline underline-offset-8">{s}</a></li>
             ))}
           </ul>
-          <DownloadCvButton href={SITE.cv} className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink py-2`}>Download CV</DownloadCvButton>
+          <div className="flex items-stretch gap-3">
+            <ThemeToggle />
+            <DownloadCvButton href={SITE.cv} className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink py-2`}>Download CV</DownloadCvButton>
+          </div>
         </nav>
       </header>
 
@@ -36,8 +40,9 @@ export default function Page() {
               Chukwuemeka<br />Ekine
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-snug md:text-2xl">
-              {SITE.role} at {SITE.company}, {HERO.line}
+              {HERO.line}
             </p>
+            <p className="mt-4 text-mute">Currently {EXPERIENCE[0].role} at {SITE.company}, {SITE.location}.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#work" className={`${btn} bg-ink text-paper hover:bg-paper hover:text-ink`}>See my work</a>
               <a href={`mailto:${SITE.email}`} className={`${btn} hover:bg-ink hover:text-paper`}>Email me</a>
@@ -60,7 +65,7 @@ export default function Page() {
 
         {/* ABOUT + PHOTOS */}
         <section id="about" className={`${wrap} py-24 md:py-32`}>
-          <h2 className={h2}>Full-stack range,<br />backend depth.</h2>
+          <h2 className={h2}>Mobile first,<br />full-stack capable.</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1.2fr]">
             <p className="text-sm text-mute">{EDUCATION.program}, {EDUCATION.short} ({EDUCATION.status.toLowerCase()})</p>
             <div className="max-w-prose space-y-5 text-lg leading-relaxed">
@@ -155,13 +160,13 @@ export default function Page() {
                 </>
               );
               const body = (
-                <div className="mt-5 md:ml-[calc(33.3%+1rem)] md:max-w-2xl">
+                <div className="mt-5 md:ml-[33.333%] md:max-w-2xl">
                   <p className="leading-relaxed">{j.summary}</p>
                   <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
                 </div>
               );
-              const grid = "grid items-start gap-2 md:grid-cols-[1fr_2fr_auto] md:gap-8";
-              /* the three most recent roles are always open; older ones fold away */
+              const grid = "grid items-start gap-2 md:grid-cols-[1fr_2fr_2rem] md:gap-8";
+              /* the two most recent roles are always open; older ones fold away */
               return i < EXPERIENCE_VISIBLE ? (
                 <div key={j.role + j.company} className="border-b border-line py-6">
                   <div className={grid}>{head}</div>
@@ -169,7 +174,7 @@ export default function Page() {
                 </div>
               ) : (
                 <details key={j.role + j.company} className="border-b border-line py-6">
-                  <summary className={grid}>{head}<span className="plus hidden text-2xl md:block" aria-hidden>+</span></summary>
+                  <summary className={grid}>{head}<span className="plus hidden justify-self-end text-2xl md:block" aria-hidden>+</span></summary>
                   {body}
                 </details>
               );
@@ -196,7 +201,7 @@ export default function Page() {
         <section id="contact" className="on-ink bg-ink text-paper">
           <div className={`${wrap} py-24 md:py-32`}>
             <h2 className="font-display text-[clamp(2.4rem,11vw,3.5rem)] font-semibold leading-[.95] tracking-tight sm:text-6xl md:text-8xl">Let&apos;s build<br />something great.</h2>
-            <p className="mt-8 max-w-xl text-lg text-paper/80">Hiring for a backend, full-stack or mobile role, or have something worth building? Email is the fastest way to reach me.</p>
+            <p className="mt-8 max-w-xl text-lg text-paper/80">Hiring for a junior or mid-level mobile or full-stack role, or have something worth building? Email is the fastest way to reach me.</p>
             <a href={`mailto:${SITE.email}`} className="mt-10 inline-block break-all border-b-2 border-paper pb-1 font-display text-2xl md:text-4xl">{SITE.email}</a>
             <div className="mt-12 flex flex-wrap gap-3 text-sm">
               <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer" className="border border-paper px-5 py-2 hover:bg-paper hover:text-ink">LinkedIn</a>
