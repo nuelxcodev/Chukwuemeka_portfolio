@@ -1,7 +1,9 @@
+import { CONTACT } from "./contact";
+
 /**
  * Single source of truth for every piece of copy on the site.
  * All facts come from the CV, the project screenshots and the live project
- * links. Items marked ⚠ EDIT are my best guess and need your confirmation.
+ * links. Contact details live in ./contact.ts. Items marked ⚠ EDIT are my best guess and need your confirmation.
  */
 
 export const SITE = {
@@ -10,18 +12,18 @@ export const SITE = {
   role: "Backend Engineer",
   company: "Nuel Technologies",
   tagline: "I build scalable APIs, mobile apps and the interfaces on top of them.",
-  location: "Lagos, Nigeria",
+  location: CONTACT.location,
   timezone: "Africa/Lagos",
-  email: "chukwuemekacodev@gmail.com",
-  phones: ["+234 812 757 5050", "+234 903 912 4772"],
+  email: CONTACT.email,
+  phones: CONTACT.phones,
   cv: "/Chukwuemeka_Ekine_CV.pdf",
-  url: "https://portfolio-roan-two-57.vercel.app",
+  url: CONTACT.portfolio,
   /** ⚠ EDIT: set to false (or change the text) to update the status chip everywhere */
   openToWork: true,
   statusText: "Open to new opportunities",
   socials: {
-    github: "https://github.com/nuelxcode", // ⚠ EDIT: CV links to nuelxcode.github.com
-    linkedin: "https://www.linkedin.com/in/chukwuemeka-ekine-07560b290/",
+    github: CONTACT.github,
+    linkedin: CONTACT.linkedin,
   },
 } as const;
 
