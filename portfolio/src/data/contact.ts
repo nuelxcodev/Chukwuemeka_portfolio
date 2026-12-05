@@ -13,7 +13,7 @@
 export const CONTACT = {
   email: "chukwuemekacodev@gmail.com",
   phones: ["+234 812 757 5050", "+234 903 912 4772"],
-  github: "https://github.com/nuelxcodev", // ⚠ confirm: the old CV linked nuelxcode.github.com and the old button used github.com/nuelxcodev
+  github: "https://github.com/nuelxcode", // ⚠ confirm: the old CV linked nuelxcode.github.com and the old button used github.com/nuelxcodev
   linkedin: "https://www.linkedin.com/in/chukwuemeka-ekine-07560b290/",
   portfolio: "https://portfolio-roan-two-57.vercel.app",
   location: "Lagos, Nigeria",

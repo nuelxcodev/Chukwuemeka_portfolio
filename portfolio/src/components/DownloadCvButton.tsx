@@ -1,10 +1,7 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
-import { CV_FILENAME, buildCv, cvContact } from "@/lib/cvLink";
-
-/** Pristine, unmodified CV. */
-const ORIGINAL_CV_URL = "/api/cv?raw=1";
+import { CV_FILENAME, buildCv, cvContact } from "@/lib/cv";
 
 function save(href: string) {
   const a = document.createElement("a");
@@ -30,13 +27,9 @@ export function DownloadCvButton({
 
     let objectUrl: string | undefined;
     try {
-      const res = await fetch(ORIGINAL_CV_URL, { cache: "no-store" });
-      if (!res.ok) throw new Error(`CV request failed: ${res.status}`);
-
-      // Contact details come from src/data/contact.ts; the portfolio link is the address
-      // the visitor is on right now.
-      const bytes = await buildCv(await res.arrayBuffer(), cvContact(window.location.origin));
-
+      // Built from src/data right here in the browser. The portfolio link is the address the
+      // visitor is on, so a new domain needs no edit.
+      const bytes = await buildCv(cvContact(window.location.origin));
       objectUrl = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
       save(objectUrl);
     } catch (err) {
