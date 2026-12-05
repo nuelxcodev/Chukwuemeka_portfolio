@@ -1,4 +1,4 @@
-import { CONTACT } from "./contact";
+import { CONTACT as CONTACT_INFO } from "./contact";
 
 /**
  * Single source of truth for every piece of copy on the site.
@@ -12,18 +12,18 @@ export const SITE = {
   role: "Backend Engineer",
   company: "Nuel Technologies",
   tagline: "I build scalable APIs, mobile apps and the interfaces on top of them.",
-  location: CONTACT.location,
+  location: CONTACT_INFO.location,
   timezone: "Africa/Lagos",
-  email: CONTACT.email,
-  phones: CONTACT.phones,
+  email: CONTACT_INFO.email,
+  phones: CONTACT_INFO.phones,
   cv: "/Chukwuemeka_Ekine_CV.pdf",
-  url: CONTACT.portfolio,
+  url: CONTACT_INFO.portfolio,
   /** ⚠ EDIT: set to false (or change the text) to update the status chip everywhere */
   openToWork: true,
   statusText: "Open to new opportunities",
   socials: {
-    github: CONTACT.github,
-    linkedin: CONTACT.linkedin,
+    github: CONTACT_INFO.github,
+    linkedin: CONTACT_INFO.linkedin,
   },
 } as const;
 
